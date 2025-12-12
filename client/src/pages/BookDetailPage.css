@@ -1,0 +1,221 @@
+.book-detail-page {
+  width: 100%;
+  height: 100%;
+  background: #F0F7FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  position: relative;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* 뒤로가기 버튼 */
+.book-detail-back-btn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  color: #666;
+}
+
+.book-detail-back-btn:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.book-detail-back-btn:active {
+  transform: scale(0.95);
+}
+
+/* 메인 카드 */
+.book-detail-card {
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+/* 책 표지 섹션 */
+.book-cover-section {
+  flex: 0 0 320px;
+  background: #FFE4E1;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover-wrapper {
+  width: 240px;
+  height: 320px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  border: 6px solid white;
+  transition: transform 0.3s;
+}
+
+.book-cover-section:hover .book-cover-wrapper {
+  transform: rotate(1deg);
+}
+
+.book-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 책 정보 섹션 */
+.book-info-section {
+  flex: 1;
+  padding: 40px 40px 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: visible;
+  min-width: 0;
+  width: 100%;
+}
+
+.book-info-header {
+  margin-bottom: 20px;
+  overflow: visible;
+}
+
+.book-age-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: #E3F2FD;
+  color: #1976D2;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.book-info-section .book-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  width: 100%;
+  font-weight: 900;
+  color: #333;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: keep-all;      /* 글자 단위로 강제 줄바꿈 */
+  overflow-wrap: anywhere;    /* 어떤 상황에서도 박스를 뚫고 나가지 않게 함 */
+  display: block;
+}
+
+.book-info-section .book-author {
+  margin: 0;
+  font-size: 16px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* 설명 박스 */
+.book-description-box {
+  background: #F8F9FA;
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #EEEEEE;
+}
+
+.book-description {
+  margin: 0;
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 읽기 버튼들 */
+.book-detail-page .reading-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.book-detail-page .btn-start-reading,
+.book-detail-page .btn-continue-reading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.book-detail-page .btn-start-reading {
+  background: #EF5350;
+  color: white;
+  box-shadow: 0 6px 20px rgba(239, 83, 80, 0.3);
+}
+
+.book-detail-page .btn-start-reading:hover {
+  background: #E53935;
+  transform: translateY(-2px);
+}
+
+.book-detail-page .btn-start-reading:active {
+  transform: scale(0.98);
+}
+
+.book-detail-page .btn-continue-reading {
+  background: #2196F3;
+  color: white;
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+}
+
+.book-detail-page .btn-continue-reading:hover {
+  background: #1E88E5;
+  transform: translateY(-2px);
+}
+
+.book-detail-page .btn-continue-reading:active {
+  transform: scale(0.98);
+}
+
+/* 하단 부가 정보 */
+.book-extra-info {
+  display: flex;
+  gap: 24px;
+}
+
+.extra-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: help;
+  transition: color 0.2s;
+}
+
+.extra-info-item:hover {
+  color: #666;
+}
