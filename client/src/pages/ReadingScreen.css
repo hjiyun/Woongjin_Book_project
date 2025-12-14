@@ -1,0 +1,511 @@
+/* ReadingScreen.css */
+.reading-screen {
+  width: 900px;
+  height: 600px;
+  background-color: #faf2df;
+  position: relative;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 헤더 */
+.reading-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px 20px 24px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.book-title-header {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  color: white;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.auto-play-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auto-play-text {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  white-space: nowrap;
+}
+
+.toggle-switch {
+  width: 64px;
+  height: 36px;
+  background-color: #666;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  position: relative;
+}
+
+.toggle-switch.active {
+  background-color: #fb8c00;
+  justify-content: flex-end;
+}
+
+.toggle-slider {
+  width: 24px;
+  height: 24px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.header-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: white;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.header-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 메인 콘텐츠 영역 */
+.reading-content {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-page {
+  width: 450px;
+  height: 100%;
+  background-color: white;
+  position: relative;
+}
+
+.page-left {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 목소리 안내 페이지 */
+.voice-intro-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FAF2DF;
+  position: relative;
+  overflow: hidden;
+}
+
+.voice-intro-content {
+  text-align: center;
+  z-index: 10;
+  padding: 40px;
+}
+
+.voice-intro-icon {
+  font-size: 120px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-intro-icon-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.voice-intro-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #5d4037;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+.voice-intro-description {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #8d6e63;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.voice-intro-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.decoration-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 150px;
+  height: 150px;
+  bottom: 15%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+.circle-3 {
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+}
+
+.page-right {
+  overflow: hidden;
+}
+
+.book-image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-page-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+/* 중앙 재생 컨트롤 */
+.center-controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-sizing: border-box;
+}
+
+.center-controls.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.center-controls > * {
+  pointer-events: all;
+}
+
+.nav-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 99px;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.play-button {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #000;
+  font-size: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  background-color: white;
+  transform: scale(1.05);
+}
+
+/* 자막 영역 */
+.subtitle-container {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: 1100px;
+  max-width: calc(100% - 48px);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #FB8C00;
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  box-sizing: border-box;
+}
+
+.subtitle-text {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+  color: #5d4037;
+  text-align: center;
+  width: 1000px;
+  min-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 하단 컨트롤 바 */
+.reading-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.repeat-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.repeat-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.3s ease;
+}
+
+.repeat-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.repeat-button.active {
+  opacity: 1;
+}
+
+.repeat-button:not(.active) {
+  opacity: 1; /* opacity를 1로 변경하여 이미지가 어둡게 보이지 않도록 */
+}
+
+/* replay_default.png와 replay_select.png는 각각 흰색/주황색 아이콘이므로 필터 불필요 */
+
+.repeat-text {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.repeat-text.active {
+  color: #FB8C00;
+}
+
+.progress-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.time-display {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  white-space: nowrap;
+  min-width: 50px;
+  text-align: center;
+}
+
+.progress-bar-wrapper {
+  flex: 1;
+  height: 32px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar-bg {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  height: 20px;
+  background-color: #d5d5d5;
+  border-radius: 99px;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 20px;
+  background-color: #fb8c00;
+  border-radius: 99px;
+  transition: width 0.1s ease;
+}
+
+.progress-handle {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
