@@ -1,0 +1,483 @@
+/* SoundbookPage.css */
+.soundbook-home {
+  width: 900px;
+  height: 600px;
+  background-color: #faf2df;
+  position: relative;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* 헤더 스타일 */
+.soundbook-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #5d4037;
+  font-weight: 600;
+}
+
+.page-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: normal;
+  color: #5d4037;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.voice-set-text {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: normal;
+  color: #5d4037;
+  white-space: nowrap;
+}
+
+.voice-set-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.microphone-icon-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* 필터 탭 컨테이너 */
+.filter-tabs-container {
+  position: absolute;
+  top: 68px; /* 헤더 높이 (padding 16px * 2 + 내용 높이 약 36px) */
+  left: 0;
+  width: 100%;
+  padding: 24px 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 필터 탭 스타일 */
+.soundbook-home .filter-tabs {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+.filter-tab {
+  padding: 10px 18px;
+  border-radius: 99px;
+  border: 1px solid #ffe0b2;
+  background-color: #fffbf8;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: normal;
+  color: #8d6e63;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.filter-tab:focus {
+  outline: none;
+}
+
+.filter-tab:focus-visible {
+  outline: none;
+}
+
+.filter-tab.active {
+  background-color: #fffcf9;
+  border: 2px solid #F79A50;
+  border-color: #F79A50;
+  color: #f97316;
+  font-weight: 700;
+}
+
+.filter-tab:hover {
+  background-color: #fffcf9;
+}
+
+/* 책 목록 컨테이너 */
+.book-list-container {
+  position: absolute;
+  left: 50%;
+  top: 156px; /* 헤더(68px) + filter-tabs-container(24px 상단 패딩 + 40px 탭 높이 + 24px 하단 패딩) */
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding-bottom: 0;
+  box-sizing: border-box;
+}
+
+.book-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 900px;
+}
+
+.book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 120px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.book-item:hover {
+  transform: translateY(-2px);
+}
+
+.book-image-wrapper {
+  height: 150px;
+  width: 120px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.book-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 100%;
+  max-width: 200px;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.book-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #5d4037;
+  margin: 0;
+  padding-left: 2px;
+  overflow: hidden;
+  width: 120px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 140px;
+}
+
+/* 스크롤바 스타일링 */
+.book-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-list-container::-webkit-scrollbar-thumb {
+  background: #ffe0b2;
+  border-radius: 3px;
+}
+
+.book-list-container::-webkit-scrollbar-thumb:hover {
+  background: #f79a50;
+}
+
+/* 책 아이템 클릭 가능하도록 */
+.book-item {
+  cursor: pointer;
+}
+
+/* 팝업 오버레이 (dim 배경) */
+.voice-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.37);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* 팝업 컨테이너 */
+.voice-popup-container {
+  background-color: #faf2df;
+  border: 1px solid #ffe0b2;
+  border-radius: 24px;
+  width: 680px;
+  max-height: 550px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 30px;
+  box-sizing: border-box;
+}
+
+/* 팝업 헤더 */
+.voice-popup-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+
+.voice-popup-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  color: #3e2723;
+  margin: 0;
+}
+
+.voice-popup-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  color: #5d4037;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.voice-popup-close:hover {
+  opacity: 0.7;
+}
+
+/* 목소리 카드 컨테이너 */
+.voice-cards-container {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* 목소리 카드 */
+.voice-card {
+  background-color: white;
+  width: 240px;
+  height: 340px;
+  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid transparent;
+}
+
+.voice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.voice-card.selected {
+  border: 2px solid #F79A50;
+  box-shadow: 0 4px 16px rgba(247, 154, 80, 0.3);
+}
+
+/* 체크 표시 */
+.voice-check-mark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background-color: #F79A50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+/* 프로필 이미지 영역 */
+.voice-profile-img {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+}
+
+.voice-profile-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #fff3e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.voice-profile-placeholder {
+  font-size: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 카드 내용 */
+.voice-card-content {
+  position: absolute;
+  left: 50%;
+  top: 160px;
+  transform: translateX(-50%);
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.voice-card-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  color: #3e2723;
+  margin: 0;
+}
+
+.voice-card-description {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #8d6e63;
+  margin: 0;
+}
+
+/* 미리듣기 버튼 */
+.voice-preview-btn {
+  background-color: #fff3e0;
+  border: none;
+  border-radius: 99px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #5d4037;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.voice-preview-btn:hover {
+  background-color: #ffe0b2;
+}
+
+/* 하단 선택 버튼 */
+.voice-select-btn {
+  background-color: white;
+  border: 1px solid #ffbb88;
+  border-radius: 16px;
+  padding: 16px 24px;
+  width: 100%;
+  max-width: 500px;
+  margin-top: auto;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: #5d4037;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.voice-select-btn.active {
+  background-color: #FB8C00;
+  border-color: #FB8C00;
+  color: white;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.voice-select-btn.active:hover {
+  background-color: #F57C00;
+}
+
