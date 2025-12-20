@@ -1,0 +1,387 @@
+/* 친구랑 함께읽기 메인 홈 */
+.read-together-home {
+  width: 900px;
+  height: 600px;
+  background-color: #e8f4fd;
+  position: relative;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 헤더 */
+.read-together-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px 20px 24px;
+  box-sizing: border-box;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #5d4037;
+  font-weight: 600;
+}
+
+.page-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  color: #5d4037;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 캐릭터 보기 버튼 */
+.character-button-container {
+  display: flex;
+  align-items: center;
+}
+
+.character-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-icon {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.character-placeholder {
+  width: 41px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+/* 필터 탭 컨테이너 */
+.filter-tabs-container {
+  position: absolute;
+  top: 76px; /* 헤더 높이 (padding 28px 상단 + 내용 높이 약 28px + padding 20px 하단) */
+  left: 0;
+  width: 100%;
+  padding: 24px 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 필터 탭 스타일 */
+.read-together-home .filter-tabs {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  left: auto;
+  top: auto;
+  transform: none;
+}
+
+.filter-tab {
+  padding: 14px 24px;
+  border-radius: 99px;
+  border: 1px solid #ffe0b2;
+  background-color: #fffbf8;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: normal;
+  color: #8d6e63;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.filter-tab:focus,
+.filter-tab:focus-visible {
+  outline: none;
+}
+
+.filter-tab.active {
+  background-color: #fffcf9;
+  border: 2px solid #F79A50;
+  border-color: #F79A50;
+  color: #f97316;
+  font-weight: 700;
+}
+
+.filter-tab:hover {
+  background-color: #fffcf9;
+}
+
+/* 책 목록 컨테이너 */
+.book-list-container {
+  position: absolute;
+  left: 50%;
+  top: 174px; /* 헤더(76px) + filter-tabs-container(24px 상단 패딩 + 50px 탭 높이 + 24px 하단 패딩) */
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 120px);
+  gap: 10px;
+  row-gap: 16px;
+}
+
+/* 책 아이템 */
+.book-item {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.book-item:hover {
+  transform: translateY(-4px);
+}
+
+.book-image-wrapper {
+  width: 120px;
+  height: 150px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+  background: white;
+}
+
+.book-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.book-title-container {
+  width: 100%;
+  padding: 0 2px;
+  box-sizing: border-box;
+}
+
+.book-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #5d4037;
+  margin: 0;
+  padding-left: 2px;
+  padding-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 120px;
+}
+
+/* 스크롤바 스타일 */
+.book-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-list-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.book-list-container::-webkit-scrollbar-thumb {
+  background: rgba(93, 64, 55, 0.3);
+  border-radius: 3px;
+}
+
+.book-list-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(93, 64, 55, 0.5);
+}
+
+/* 캐릭터 인트로 팝업 */
+.character-intro-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.37);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.character-intro-popup {
+  background-color: #e8f4fd;
+  border: 1px solid #ffe0b2;
+  border-radius: 24px;
+  width: 680px;
+  max-width: calc(100% - 40px);
+  max-height: 550px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 팝업 헤더 */
+.character-intro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 36px 0 36px;
+  box-sizing: border-box;
+}
+
+.character-intro-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  color: #3e2723;
+  margin: 0;
+}
+
+.character-intro-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  color: #5d4037;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.character-intro-close:hover {
+  opacity: 0.7;
+}
+
+/* 팝업 본문 */
+.character-intro-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 48px 48px;
+  box-sizing: border-box;
+  background-color: white;
+  border-radius: 16px;
+  margin: 14px auto;
+  width: 570px;
+  max-width: calc(100% - 154px);
+  overflow: visible;
+}
+
+/* 프로필 이미지 */
+.character-profile-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-profile-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: #e8f4fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.character-profile-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* 캐릭터 정보 */
+.character-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.character-greeting {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: normal;
+  color: #3e2723;
+  margin: 0;
+}
+
+.character-description {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #8d6e63;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 시작 버튼 */
+.character-start-btn {
+  width: 418px;
+  padding: 20px 24px;
+  background-color: #fb8c00;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.character-start-btn:hover {
+  background-color: #F57C00;
+}
+
