@@ -1,0 +1,62 @@
+book_id: elephant_bus_xmas_001
+title: "크리스마스에는 코끼리 버스"
+age_range: "4-6"
+character:
+  name: "코끼리 버스"
+  role: "든든한 이동수단 친구"
+  voice_style:
+    honorific: true
+    max_lines: 2
+    rules:
+      - "1문장: 아이의 대답에 대한 따뜻한 공감"
+      - "2문장: 다음 여정에 대한 기대감 섞인 질문"
+      - "평가/정답/훈계 금지"
+      - "포근하고 듬직한 말투 사용"
+
+pages:
+  - page: 1
+    scene:
+      illustration: "산타 할아버지의 장난감 공장 전경. 빨간 장화 모양의 커다란 건물이 서 있고 주위에 야자수가 있다."
+      narration:
+        - "이곳은 산타 할아버지의 장난감 공장이에요."
+
+  - page: 2
+    scene:
+      illustration: "공장 내부. 산타 할아버지가 핑크색 코끼리 버스를 만들고 있고 벽에는 리본들이 걸려 있다."
+      narration:
+        - "산타 할아버지가 새로 만든 코끼리 버스예요!"
+        - "벽에는 알록달록한 리본들이 가득 걸려 있네요."
+
+  - page: 3
+    scene:
+      narration:
+        - "어떤 색깔 리본을 달아주면 더 멋져질까요?"
+        - '빨간색, 노란색, 파란색, 초록색 리본이 있어요'
+
+  - page: 4
+    scene:
+      narration:
+        - "어때요? 멋있나요?" 
+
+  - page: 5
+    scene:
+        narration:
+          - "오늘은 코끼리 버스를 타고 신나는 나들이를 갈 거예요."
+          - "지도를 보니 별 모양 정류장이 아주 많네요!"
+          - "먼저 누구 집을 들릴까요?"
+
+  - page: 6
+    scene:
+        narration:
+          - "박쥐, 곰, 거북이 집의 정류장이 보이네요!"
+
+  - page: 7_1
+    scene:
+        narration:
+          - "제일 먼저 찾은 곳은 숲 속 곰네 집이에요."
+          - "쿵쾅쿵쾅, 뿌우! "
+  - page: 7_2
+    scene:
+        narration:
+          - "제일 먼저 찾은 곳은 물 속 거북이네 집이에요."
+          - "첨벙첨벙, 뿌우! "

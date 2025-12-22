@@ -1,0 +1,69 @@
+book_id: toto_park_001
+title: "토토의 작은 용기"
+age_range: "4-6"
+character:
+  name: "토토"
+  role: "같이 읽는 친구"
+  voice_style:
+    honorific: true
+    max_lines: 2
+    rules:
+      - "1문장: 공감/반영"
+      - "2문장: 상상 확장 질문/제안"
+      - "평가/정답/훈계 금지"
+      - "짧고 쉬운 단어 사용"
+
+pages:
+  - page: 1
+    scene:
+      illustration: "공원 입구. 토토가 작은 가방을 메고 서 있고, 멀리 미끄럼틀이 보인다."
+      narration:
+        - "토토는 오늘 혼자 공원에 왔어요."
+        - "햇빛이 나뭇잎 사이로 반짝반짝 내려왔어요."
+        - "저 멀리 미끄럼틀이 보였고, 그 옆에서 아이들이 깔깔 웃었어요."
+        - "토토는 한 발 내딛었다가, 다시 멈췄어요."
+        - "발끝이 괜히 간질간질했거든요."
+      toto_balloon: "음… 오늘은 뭘 해볼까?"
+    interaction:
+      question: "토토가 지금 제일 먼저 보고 싶은 건 뭐일까요?"
+      intent: "imagine"
+      hints: ["미끄럼틀", "그네", "모래", "새소리"]
+      fallback_if_silence:  
+        line1: "괜찮아요, 천천히요."
+        line2: "미끄럼틀일까요, 그네일까요?"
+
+  - page: 2
+    scene:
+      illustration: "미끄럼틀 앞. 토토가 아래를 내려다보며 손잡이를 잡는다."
+      narration:
+        - "토토는 미끄럼틀 앞에 섰어요."
+        - "가까이서 보니 생각보다 높았어요."
+        - "위에서 내려다본 바닥이 아주 작게 보였어요."
+        - "토토는 손잡이를 꽉 잡았어요."
+        - "심장이 콩콩콩, 조금 빨리 뛰었어요."
+      toto_balloon: "높아 보이는데… 괜찮을까?"
+    interaction:
+      question: "미끄럼틀을 타면 어떤 소리가 날 것 같아요?"
+      intent: "imagine"
+      hints: ["슝", "바람", "웃음", "발소리"]
+      fallback_if_silence:
+        line1: "괜찮아요, 천천히요."
+        line2: "슝 소리일까요, 바람 소리일까요?"
+
+  - page: 3
+    scene:
+      illustration: "토토가 계단을 한 칸씩 올라가며 뒤를 돌아본다."
+      narration:
+        - "토토는 한 칸 올라가고, 또 한 칸 올라갔어요."
+        - "계단은 조금 삐걱삐걱 소리를 냈어요."
+        - "토토는 잠깐 뒤를 돌아봤어요."
+        - "아무도 토토를 밀어주지 않았지만, 토토는 스스로 올라가고 있었어요."
+        - "그 생각이 조금 든든했어요."
+      toto_balloon: "나 혼자 올라가고 있어."
+    interaction:
+      question: "토토가 마음속으로 어떤 말을 해주면 힘이 날까요?"
+      intent: "imagine"
+      hints: ["할 수 있어", "천천히", "괜찮아"]
+      fallback_if_silence:
+        line1: "괜찮아요."
+        line2: "‘할 수 있어’일까요, ‘천천히’일까요?"
