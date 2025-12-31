@@ -1,0 +1,337 @@
+.interactive-reading-page {
+  width: 100%;
+  height: 100%;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* 책 이미지 영역 */
+.book-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  padding-bottom: 0;
+  position: relative;
+}
+
+.book-page-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 큰 이미지 스타일 */
+.book-image-container.full-image {
+  padding: 10px;
+}
+
+.book-page-image.full {
+  max-width: 95%;
+  max-height: 95%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* 말풍선 */
+.speech-bubble {
+  position: absolute;
+  top: 120px;
+  right: 150px;
+  background: white;
+  border-radius: 20px;
+  padding: 20px 28px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  animation: bubblePop 0.4s ease-out;
+}
+
+.speech-bubble.page-4 {
+  top: 160px;
+  right: 200px;
+}
+
+.speech-bubble-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.5;
+}
+
+.speech-bubble-tail {
+  position: absolute;
+  bottom: -12px;
+  left: 40px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 14px solid white;
+}
+
+@keyframes bubblePop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 내레이션 영역 */
+.narration-container {
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0) 0%, rgba(26, 26, 46, 0.95) 20%);
+  padding: 30px 40px 20px;
+  text-align: center;
+}
+
+.narration-text {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  line-height: 1.6;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.narration-text:last-of-type {
+  margin-bottom: 12px;
+}
+
+.narration-text.speaking {
+  color: #FFD700;
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+.narration-control-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.narration-control-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* 녹음 버튼 패널 */
+.recording-panel {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0) 0%, rgba(26, 26, 46, 0.95) 20%);
+}
+
+.recording-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  border: none;
+  border-radius: 30px;
+  padding: 16px 40px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.4);
+}
+
+.recording-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.recording-btn:active {
+  transform: scale(0.98);
+}
+
+/* 네비게이션 */
+.page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px 24px;
+  background: rgba(26, 26, 46, 0.95);
+}
+
+.nav-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-prev {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.nav-prev:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-next {
+  background: #4CAF50;
+  color: white;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.nav-next:hover:not(:disabled) {
+  background: #43A047;
+  transform: translateY(-2px);
+}
+
+.nav-next:disabled {
+  background: #555;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.page-indicator {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 리본 선택 패널 */
+.ribbon-choice-panel {
+  background: linear-gradient(180deg, #FFF8E1 0%, #FFECB3 100%);
+  border-radius: 16px 16px 0 0;
+  padding: 10px 16px 12px;
+}
+
+.ribbon-choice-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.ribbon-choice-header span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #5D4037;
+}
+
+.ribbon-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ribbon-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ribbon-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ribbon-option.selected {
+  border-color: #FF9800;
+  background: #FFF3E0;
+  transform: scale(1.05);
+}
+
+.ribbon-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.ribbon-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5D4037;
+}
+
+/* 동물 선택 패널 */
+.animal-choice-panel {
+  background: linear-gradient(180deg, #E8F5E9 0%, #C8E6C9 100%);
+  border-radius: 16px 16px 0 0;
+  padding: 10px 16px 12px;
+}
+
+.animal-choice-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.animal-choice-header span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2E7D32;
+}
+
+.animal-options {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.animal-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.animal-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.animal-option.selected {
+  border-color: #4CAF50;
+  background: #E8F5E9;
+  transform: scale(1.05);
+}
+
+.animal-image {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.animal-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2E7D32;
+}
