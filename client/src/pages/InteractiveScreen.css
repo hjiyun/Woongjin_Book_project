@@ -1,0 +1,206 @@
+/* 인터랙티브 스크린 */
+.interactive-screen {
+  width: 900px;
+  height: 600px;
+  background-color: #faf2df;
+  position: relative;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 헤더 */
+.interactive-header {
+  width: 100%;
+  height: 84px;
+  background-color: #e8f4fd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px 20px 24px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.interactive-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.interactive-back-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.interactive-back-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.interactive-back-button:hover {
+  opacity: 0.7;
+}
+
+.interactive-book-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  color: #5d4037;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.interactive-menu-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.interactive-menu-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.interactive-menu-button:hover {
+  opacity: 0.7;
+}
+
+/* 본문 영역 (책 페이지) */
+.interactive-book-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.interactive-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #faf2df;
+}
+
+.interactive-page-image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.interactive-page-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.interactive-image-error {
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 16px;
+}
+
+/* 하단 컨트롤 */
+.interactive-bottom-controls {
+  width: 100%;
+  height: 84px;
+  background-color: #e8f4fd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 56px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.interactive-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffac44;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.interactive-nav-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* 흰색 아이콘 */
+}
+
+.interactive-nav-btn:hover:not(:disabled) {
+  background-color: #ff9800;
+}
+
+.interactive-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 페이지 카운터 */
+.interactive-page-counter {
+  background-color: #fff4e0;
+  padding: 12px 16px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Spoqa Han Sans Neo', 'Pretendard', sans-serif;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.interactive-current-page {
+  font-size: 22px;
+  color: #fb8c00;
+}
+
+.interactive-page-separator {
+  font-size: 20px;
+  color: #fb8c00;
+}
+
+.interactive-total-pages {
+  font-size: 22px;
+  color: #fb8c00;
+}
+
